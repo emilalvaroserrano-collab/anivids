@@ -1,0 +1,20 @@
+{
+  "name": "@studio/render",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Headless rendering for the studio fork (Phase 0 spike)",
+  "license": "MIT",
+  "scripts": {
+    "spike": "node spike/render.mjs"
+  },
+  "dependencies": {
+    "@motion-canvas/2d": "*",
+    "@motion-canvas/core": "*",
+    "playwright": "1.63.0"
+  },
+  "devDependencies": {
+    "@motion-canvas/ffmpeg": "*",
+    "@motion-canvas/ui": "*",
+    "@motion-canvas/vite-plugin": "*"
+  }
+}

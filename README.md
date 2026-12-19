@@ -15,6 +15,24 @@
 </p>
 <br/>
 
+## About this fork
+
+This is `studio`, a fork of
+[Motion Canvas](https://github.com/motion-canvas/motion-canvas) for code-first
+narrated video: one `episode.yaml` in, a finished MP4 with Gemini TTS narration,
+karaoke captions, sound effects and music out. It is based on upstream `main` at
+`7b91435` (2026-07-02), which is newer than the last release tag, v3.17.2.
+Upstream code and its MIT license are kept as they are; fork packages live in
+`packages/studio-*`.
+
+Status: Phase 0 (fork and baseline). Node 22 is pinned in `.nvmrc`. `npm ci`,
+`npx lerna run build`, the core and 2d unit tests and the e2e render test pass.
+The e2e test now runs on Chromium; run it locally with `npx vitest --run` in
+`packages/e2e`. Headless MP4 rendering works at about 24 fps for 1080 × 1920 and
+1920 × 1080 in a 4-vCPU Linux container. See
+[packages/studio-render](packages/studio-render/README.md) for the measurements
+and how to rerun them.
+
 # Motion Canvas
 
 Motion Canvas is two things:
