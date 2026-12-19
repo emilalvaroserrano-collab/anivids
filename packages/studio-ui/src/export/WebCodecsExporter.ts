@@ -59,13 +59,19 @@ export class WebCodecsExporter implements Exporter {
   private source: CanvasSource | null = null;
   private codec: VideoCodec | null = null;
   private frames = 0;
+  private maxFrames = Infinity;
 
   public constructor(
     private readonly project: Project,
     private readonly settings: RendererSettings,
   ) {}
 
-  public async start() {
+  /**
+   * @param duration - Length of the render in frames. The renderer also emits
+   *                   the closing frame; like the FFmpeg exporter's `-t`, it
+   *                   is left out.
+   */
+  public async start(_sounds: unknown, duration: number) {
     if (!canExportInBrowser()) {
       throw new Error('This browser cannot encode video (no WebCodecs).');
     }
@@ -86,11 +92,13 @@ export class WebCodecsExporter implements Exporter {
       );
     }
     this.frames = 0;
+    this.maxFrames = duration;
     WebCodecsExporter.lastResult = null;
   }
 
   public async handleFrame(canvas: HTMLCanvasElement) {
     if (!this.codec) throw new Error('The exporter was not started.');
+    if (this.frames >= this.maxFrames) return;
     if (!this.output) {
       // The renderer hands over the same canvas every frame, so the source is
       // bound to it on the first one.

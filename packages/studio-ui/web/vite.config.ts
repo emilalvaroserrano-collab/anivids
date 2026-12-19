@@ -18,7 +18,10 @@ export default defineConfig({
     motionCanvas({
       project: path.resolve(__dirname, '../demo/src/project.ts'),
       editor: '@studio/ui',
-      buildForEditor: true,
+      // The editor bootstrap imports scene plugins from dev-server URLs, which
+      // a static host does not serve. The studio editor only needs the plain
+      // project, so build it the way a player embed is built.
+      buildForEditor: false,
     }),
     studioWebExport(),
   ],

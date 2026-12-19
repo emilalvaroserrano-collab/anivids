@@ -9,8 +9,10 @@ export const sourceAliases: AliasOptions = [
     find: '@motion-canvas/ffmpeg/lib/client',
     replacement: '@motion-canvas/ffmpeg/client',
   },
+  // `@motion-canvas/2d/editor` is left alone: only the dev server's editor
+  // bootstrap loads it, from the package.
   {
-    find: /^@motion-canvas\/2d(\/lib)?/,
+    find: /^@motion-canvas\/2d(?!\/editor)(\/lib)?/,
     replacement: '@motion-canvas/2d/src/lib',
   },
   {

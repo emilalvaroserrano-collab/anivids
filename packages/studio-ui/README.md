@@ -24,6 +24,30 @@ motionCanvas({project: './src/project.ts', editor: '@studio/ui'});
 makeProject({scenes: [episode], variables: {timeline}});
 ```
 
+## Deploy to Vercel
+
+The repository root has a `vercel.json`, so importing the repository in Vercel
+needs no settings. Vercel runs:
+
+| Step    | Command                                                      |
+| ------- | ------------------------------------------------------------ |
+| Install | `npm ci`                                                     |
+| Build   | `npm run build -w packages/studio-ui` (`web/vite.config.ts`) |
+| Output  | `packages/studio-ui/dist`, about 1.5 MB of static files      |
+
+Node 22 comes from `engines` in the root `package.json`. The build resolves
+every Motion Canvas package to its sources, so it needs no `lerna run build`
+first.
+
+A deployed editor has no dev server, so **Render / Export** encodes the video in
+the browser with WebCodecs and downloads an MP4: H.264, or VP9 / AV1 where H.264
+encoding is missing. It works in Chrome, Edge and Safari; Firefox builds without
+WebCodecs video encoding show a message instead. In-browser exports have no
+audio. Locally, `npm run demo` keeps using the FFmpeg exporter.
+
+To try the production build locally: `npm run build -w packages/studio-ui`, then
+`npm run preview -w packages/studio-ui`.
+
 ## What each part does
 
 | Area                       | Behaviour                                                                                                                                                                                                                                                                                                                                |
@@ -59,12 +83,14 @@ code, so its 3D-only parts map to studio features instead:
 
 ```bash
 npm test -w packages/studio-ui           # unit: paging, SRT, ruler, curves
-npm run test:e2e -w packages/studio-ui   # editor in headless Chromium
+npm run test:e2e -w packages/studio-ui   # editor and static build in Chromium
 ```
 
 The e2e suite starts the demo, then checks frame drawing, seeking, playback,
 caption controls, key dragging, K-to-key, reset and script seeking. It also
-renders the episode to MP4 and checks its size and frame count.
+renders the episode to MP4 and checks its size and frame count. A second suite
+builds the static site, serves it without a dev server and checks that the
+in-browser export downloads a 1920 × 1080 MP4 with every frame.
 
 `npm run screenshot -w packages/studio-ui -- out.png 2000 1125 6.1` saves a
 screenshot at a given time; add `canvas` to capture only the preview.

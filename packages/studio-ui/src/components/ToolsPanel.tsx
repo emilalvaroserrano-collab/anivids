@@ -1,4 +1,5 @@
 import {Eye, Mic, Music, Volume2} from 'lucide-preact';
+import {hasLocalServer} from '../export/environment';
 import {EXPRESSION_NAMES} from '../rig/expressions';
 import {POSES, POSE_NAMES} from '../rig/poses';
 import {
@@ -181,7 +182,9 @@ export function ToolsPanel() {
               ['Frame rate', `${settings.fps} fps`],
               [
                 'Exporter',
-                settings.exporter.name.replace('@motion-canvas/', ''),
+                hasLocalServer()
+                  ? settings.exporter.name.replace('@motion-canvas/', '')
+                  : 'In browser (WebCodecs)',
               ],
               ['Loudness', '−14 LUFS, −1 dBTP (final mix)'],
             ]}
