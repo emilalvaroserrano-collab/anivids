@@ -1,4 +1,9 @@
 import {Download, UserRound} from 'lucide-preact';
+import {
+  WebCodecsExporter,
+  canExportInBrowser,
+} from '../export/WebCodecsExporter';
+import {hasLocalServer} from '../export/environment';
 import {useStudio, type Workspace} from '../state';
 
 const WORKSPACES: readonly {id: Workspace; label: string}[] = [
@@ -44,13 +49,26 @@ export function TopBar() {
       return;
     }
     const {project, renderer} = studio;
+    const settings = project.meta.getFullRenderingSettings();
     studio.renderMessage.value = null;
+    if (!hasLocalServer() && !canExportInBrowser()) {
+      studio.renderMessage.value =
+        'This browser cannot encode video; use Chrome, Edge or Safari.';
+      return;
+    }
     try {
       await renderer.render({
-        ...project.meta.getFullRenderingSettings(),
-        name: project.name,
+        ...settings,
+        name: hasLocalServer() ? project.name : fileStem(timeline?.title),
+        exporter: hasLocalServer()
+          ? settings.exporter
+          : {name: WebCodecsExporter.id, options: {}},
       });
-      studio.renderMessage.value = 'Render finished';
+      const result = WebCodecsExporter.lastResult;
+      studio.renderMessage.value =
+        !hasLocalServer() && result
+          ? `Downloaded ${result.fileName} (${result.codec}, ${(result.bytes / 1e6).toFixed(1)} MB)`
+          : 'Render finished';
     } catch (error) {
       studio.renderMessage.value = `Render failed: ${String(error)}`;
     }
@@ -118,5 +136,15 @@ export function TopBar() {
         </span>
       </div>
     </header>
+  );
+}
+
+/** A download-safe file name from the episode title. */
+function fileStem(title = 'episode') {
+  return (
+    title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'episode'
   );
 }
