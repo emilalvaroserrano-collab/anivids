@@ -68,7 +68,14 @@ export async function launchChromium({executablePath, args = []} = {}) {
       connection.close();
       proc.kill('SIGTERM');
       await new Promise(resolve => proc.once('exit', resolve));
-      fs.rmSync(profile, {recursive: true, force: true});
+      // Chromium's helper processes can still be writing the profile for a
+      // moment after the browser process exits.
+      fs.rmSync(profile, {
+        recursive: true,
+        force: true,
+        maxRetries: 10,
+        retryDelay: 100,
+      });
     },
   };
 }
