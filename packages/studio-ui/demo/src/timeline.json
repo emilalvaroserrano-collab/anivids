@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "title": "Why the sky is blue",
+  "source": "Demo fixture: hand-made word times, no narration audio",
+  "format": "long",
+  "fps": 30,
+  "size": [1920, 1080],
+  "duration": 13.695,
+  "voice": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Kore",
+    "style": "Warm, curious explainer with a brisk pace"
+  },
+  "music": {
+    "file": "music/lofi-01.mp3",
+    "gainDb": -18,
+    "duck": true
+  },
+  "captions": {
+    "style": "karaoke-pop",
+    "maxWords": 3
+  },
+  "cast": [
+    {
+      "id": "host",
+      "rig": "stickman",
+      "top": "hoodie",
+      "head": "cap",
+      "expr": "smile"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "template": "title",
+      "title": "Why the sky is blue",
+      "start": 0,
+      "end": 2.89,
+      "narration": "Ever wondered why the sky is blue?"
+    },
+    {
+      "id": "s2",
+      "template": "stickman-explain",
+      "start": 3.14,
+      "end": 8.07,
+      "narration": "Sunlight is made of every color. [cue:scatter] Blue light scatters the most."
+    },
+    {
+      "id": "s3",
+      "template": "stickman-explain",
+      "start": 8.32,
+      "end": 13.195,
+      "narration": "So when you look up, [cue:look] you see scattered blue light everywhere."
+    }
+  ],
+  "words": [
+    {
+      "text": "Ever",
+      "start": 0.2,
+      "end": 0.54,
+      "scene": "s1"
+    },
+    {
+      "text": "wondered",
+      "start": 0.58,
+      "end": 1.14,
+      "scene": "s1"
+    },
+    {
+      "text": "why",
+      "start": 1.18,
+      "end": 1.465,
+      "scene": "s1"
+    },
+    {
+      "text": "the",
+      "start": 1.505,
+      "end": 1.79,
+      "scene": "s1"
+    },
+    {
+      "text": "sky",
+      "start": 1.83,
+      "end": 2.115,
+      "scene": "s1"
+    },
+    {
+      "text": "is",
+      "start": 2.155,
+      "end": 2.385,
+      "scene": "s1"
+    },
+    {
+      "text": "blue?",
+      "start": 2.425,
+      "end": 2.765,
+      "scene": "s1"
+    },
+    {
+      "text": "Sunlight",
+      "start": 3.265,
+      "end": 3.825,
+      "scene": "s2"
+    },
+    {
+      "text": "is",
+      "start": 3.865,
+      "end": 4.095,
+      "scene": "s2"
+    },
+    {
+      "text": "made",
+      "start": 4.135,
+      "end": 4.475,
+      "scene": "s2"
+    },
+    {
+      "text": "of",
+      "start": 4.515,
+      "end": 4.745,
+      "scene": "s2"
+    },
+    {
+      "text": "every",
+      "start": 4.785,
+      "end": 5.18,
+      "scene": "s2"
+    },
+    {
+      "text": "color.",
+      "start": 5.22,
+      "end": 5.615,
+      "scene": "s2"
+    },
+    {
+      "text": "Blue",
+      "start": 5.865,
+      "end": 6.205,
+      "scene": "s2"
+    },
+    {
+      "text": "light",
+      "start": 6.245,
+      "end": 6.64,
+      "scene": "s2"
+    },
+    {
+      "text": "scatters",
+      "start": 6.68,
+      "end": 7.24,
+      "scene": "s2"
+    },
+    {
+      "text": "the",
+      "start": 7.28,
+      "end": 7.565,
+      "scene": "s2"
+    },
+    {
+      "text": "most.",
+      "start": 7.605,
+      "end": 7.945,
+      "scene": "s2"
+    },
+    {
+      "text": "So",
+      "start": 8.445,
+      "end": 8.675,
+      "scene": "s3"
+    },
+    {
+      "text": "when",
+      "start": 8.715,
+      "end": 9.055,
+      "scene": "s3"
+    },
+    {
+      "text": "you",
+      "start": 9.095,
+      "end": 9.38,
+      "scene": "s3"
+    },
+    {
+      "text": "look",
+      "start": 9.42,
+      "end": 9.76,
+      "scene": "s3"
+    },
+    {
+      "text": "up,",
+      "start": 9.8,
+      "end": 10.03,
+      "scene": "s3"
+    },
+    {
+      "text": "you",
+      "start": 10.28,
+      "end": 10.565,
+      "scene": "s3"
+    },
+    {
+      "text": "see",
+      "start": 10.605,
+      "end": 10.89,
+      "scene": "s3"
+    },
+    {
+      "text": "scattered",
+      "start": 10.93,
+      "end": 11.545,
+      "scene": "s3"
+    },
+    {
+      "text": "blue",
+      "start": 11.585,
+      "end": 11.925,
+      "scene": "s3"
+    },
+    {
+      "text": "light",
+      "start": 11.965,
+      "end": 12.36,
+      "scene": "s3"
+    },
+    {
+      "text": "everywhere.",
+      "start": 12.4,
+      "end": 13.07,
+      "scene": "s3"
+    }
+  ],
+  "cues": [
+    {
+      "id": "scatter",
+      "time": 5.865,
+      "scene": "s2"
+    },
+    {
+      "id": "look",
+      "time": 10.28,
+      "scene": "s3"
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh-01",
+      "time": 0,
+      "gainDb": -6,
+      "scene": "s1"
+    },
+    {
+      "file": "pop-02",
+      "time": 5.865,
+      "gainDb": -6,
+      "scene": "s2"
+    },
+    {
+      "file": "chime-01",
+      "time": 10.28,
+      "gainDb": -6,
+      "scene": "s3"
+    }
+  ],
+  "actions": [
+    {
+      "time": 0,
+      "scene": "s1",
+      "who": "host",
+      "pose": "wave",
+      "expr": "happy"
+    },
+    {
+      "time": 1.83,
+      "scene": "s1",
+      "who": "host",
+      "pose": "think",
+      "expr": "thinking"
+    },
+    {
+      "time": 3.14,
+      "scene": "s2",
+      "who": "host",
+      "pose": "explain",
+      "expr": "smile"
+    },
+    {
+      "time": 5.865,
+      "scene": "s2",
+      "who": "host",
+      "pose": "point",
+      "expr": "surprised"
+    },
+    {
+      "time": 7.28,
+      "scene": "s2",
+      "who": "host",
+      "pose": "cheer",
+      "expr": "joy"
+    },
+    {
+      "time": 8.32,
+      "scene": "s3",
+      "who": "host",
+      "pose": "talk",
+      "expr": "neutral"
+    },
+    {
+      "time": 10.28,
+      "scene": "s3",
+      "who": "host",
+      "pose": "pointUp",
+      "expr": "awe"
+    },
+    {
+      "time": 12.4,
+      "scene": "s3",
+      "who": "host",
+      "pose": "shrug",
+      "expr": "smirk"
+    }
+  ]
+}

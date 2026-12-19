@@ -1,0 +1,8 @@
+/* Loaded before the app bundle so the first paint is already dark. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0b0e16;
+  color: #e6e8ef;
+}
