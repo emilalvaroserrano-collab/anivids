@@ -1,5 +1,5 @@
 import * as path from 'path';
-import {Page, firefox} from 'playwright';
+import {Page, chromium} from 'playwright';
 import {fileURLToPath} from 'url';
 import {createServer} from 'vite';
 
@@ -12,7 +12,7 @@ export interface App {
 
 export async function start(): Promise<App> {
   const [browser, server] = await Promise.all([
-    firefox.launch({
+    chromium.launch({
       headless: true,
     }),
     createServer({

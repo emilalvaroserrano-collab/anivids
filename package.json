@@ -53,5 +53,8 @@
   "lint-staged": {
     "*.{ts,tsx}": "eslint --fix",
     "*.{js,jsx,ts,tsx,md,scss}": "prettier --write"
+  },
+  "engines": {
+    "node": ">=22 <23"
   }
 }
