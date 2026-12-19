@@ -303,7 +303,7 @@ function Ruler({
             class="tick-major"
           />
           <text x={x(t) + 4} y={18}>
-            {t === 0
+            {t === 0 && step * pps >= 140
               ? '00:00 (Frame 0)'
               : step < 1
                 ? formatTime(t, fps)

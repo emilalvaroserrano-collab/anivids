@@ -212,9 +212,9 @@ describe('studio editor', () => {
       ).streams[0];
       expect(probe.width).toBe(1920);
       expect(probe.height).toBe(1080);
-      expect(
-        Math.abs(probe.nb_read_frames - fixture.duration * fixture.fps),
-      ).toBeLessThanOrEqual(2);
+      expect(Number(probe.nb_read_frames)).toBe(
+        Math.ceil(fixture.duration * fixture.fps),
+      );
     },
     6 * 60_000,
   );

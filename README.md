@@ -31,7 +31,8 @@ The e2e test now runs on Chromium; run it locally with `npx vitest --run` in
 `packages/e2e`. Headless MP4 rendering works at about 24 fps for 1080 × 1920 and
 1920 × 1080 in a 4-vCPU Linux container. See
 [packages/studio-render](packages/studio-render/README.md) for the measurements
-and how to rerun them.
+and how to rerun them. The studio editor deploys to Vercel as a static site; see
+[packages/studio-ui](packages/studio-ui/README.md#deploy-to-vercel).
 
 # Motion Canvas
 
